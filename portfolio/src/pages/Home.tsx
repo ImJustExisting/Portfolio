@@ -22,14 +22,22 @@ export default function Home() {
         </div>
       </div>
       */}
-      <img src={WIP} alt="Work in Progress" className={style.wipImage} />
-      <button
-        type="button"
-        onClick={() => navigate("/projects")}
-        className={style.projectsButton}
-      >
-        Projects
-      </button>
+      <div className={style.wipPage}>
+        <div className={style.wipStage}>
+          <img
+            src={WIP}
+            alt="Uh oh! Looks like some busy bees are currently still working on this site. Don't worry, you can still see some of the previous work here."
+            className={style.wipImage}
+          />
+          <button
+            type="button"
+            onClick={() => navigate("/projects")}
+            className={style.projectsButton}
+          >
+            Projects
+          </button>
+        </div>
+      </div>
     </>
   );
 }
