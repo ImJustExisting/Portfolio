@@ -1,64 +1,41 @@
-import SectionHeading from "../stories/SectionHeading";
-import TagList from "../stories/TagList";
-import style from "./styles/about.module.css";
+import { Suspense, lazy } from "react";
+import { Routes, Route } from "react-router-dom";
+import ErrorBoundary from "./components/errorboundary/ErrorBoundary";
+import RootLayout from "./layouts/RootLayout";
 
-export default function About() {
+import Home from "./pages/Home";
+import Contact from "./pages/Contact";
+
+import ProjectsLayout from "./pages/projects/ProjectsLayout";
+import ProjectsList from "./pages/projects/ProjectList";
+
+const About = lazy(() => import("./pages/About"));
+const ProjectDetails = lazy(() => import("./pages/projects/ProjectDetails"));
+
+function RouteLoader() {
+  return <div style={{ padding: 16 }}>Loading page...</div>;
+}
+
+export default function App() {
   return (
-    <>
-      <main className={style.about}>
-        <section className={style.hero}>
-          <SectionHeading
-            title="About Me"
-            level={1}
-          />
+    <ErrorBoundary>
+      <Suspense fallback={<RouteLoader />}>
+        <Routes>
+          {/* Home has no navbar or footer */}
+          <Route path="/" element={<main><Home /></main>} />
 
-      <p className={style.aboutME}>
-        I’m Kaela Whelen, a front-end developer in progress with a strong focus
-        on designing eye catching, attention grabbing applications. I am to
-        really understand my client, delivering a product that resonates with
-        them with every pixel.
-      </p>
+          <Route element={<RootLayout />}>
+            <Route path="/about" element={<About />} />
 
-      <p className={style.aboutME}>
-        Currently, I am studying Creative Computing at MCAST, where I am honing
-        my skills in web development, user experience design, and interactive
-        media. I am passionate about creating engaging digital experiences that
-        captivate users and leave a lasting impression. 
-        
-        Within the past 3 years I have both worked and studied in the ICT industry, 
-        gaining skills in both front-and-back-end development and design. 
-        
-      </p>
-
-      <h3 className={style.CTA}>
-        Feel free to explore my portfolio to see some of my projects and get in
-        touch if you'd like to collaborate!
-      </h3>
-      </section>
-      
-      <section className={style.skills}>
-          <SectionHeading title="Skills and Tools" level={2} />
-
-          <div className={style.grid}>
-            <div className={style.card}>
-              <h3>Front-end</h3>
-              <TagList
-                tags={["React", "TypeScript", "Vite", "Vue", "HTML", "CSS", "Tailwind CSS"]}
-                color="black"
-              />
-            </div>
-
-            <div className={style.card}>
-              <h3>Back-end</h3>
-              <TagList
-                tags={["Firebase", "Firestore", "JavaScript", "JSON", "C#", "Python"]}
-                color="black"
-              />
-            </div>
-
-          </div>
-        </section>
-      </main>
-    </>
+            <Route path="/projects" element={<ProjectsLayout />}>
+              <Route index element={<ProjectsList />} />
+              <Route path=":projectId" element={<ProjectDetails />} />
+            </Route>
+            
+            <Route path="/contact" element={<Contact />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
