@@ -21,8 +21,10 @@ export default function App() {
     <ErrorBoundary>
       <Suspense fallback={<RouteLoader />}>
         <Routes>
+          {/* Home has no navbar or footer */}
+          <Route path="/" element={<main><Home /></main>} />
+
           <Route element={<RootLayout />}>
-            <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
 
             <Route path="/projects" element={<ProjectsLayout />}>
