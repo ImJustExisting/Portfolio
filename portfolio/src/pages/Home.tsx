@@ -1,8 +1,11 @@
 import SectionHeading from "../stories/SectionHeading";
+import { useNavigate } from "react-router-dom";
 import style from "./styles/home.module.css";
-import WIP from "..src/assets/WIP.png";
+import WIP from "../assets/WIP.png";
 
 export default function Home() {
+  const navigate = useNavigate();
+
   return (
     <>
       {/*<div className={style.hero}>
@@ -23,7 +26,7 @@ export default function Home() {
       <img src={WIP} alt="Work in Progress" className={style.wipImage} />
       <button
         type="button"
-        onClick={() => <NavLink to="/projects">Projects</NavLink>}
+        onClick={() => navigate("/projects")}
       >
         Projects
       </button>
