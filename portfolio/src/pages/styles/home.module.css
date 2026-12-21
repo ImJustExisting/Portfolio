@@ -36,12 +36,23 @@ html {
 }
 
 .projectsButton{
-  background-color: #ffffff;
-  color: #000000;
+  position: absolute;
+  left: 50%;
+  top: 80.8%;
+  transform: translate(-50%, -50%);
+  width: 15cqw;
+  height: 5.2cqw;
+  padding: 0;
   border: none;
-  padding: 10px 20px;
-  font-size: 16px;
+  border-radius: 1cqw;
+  background: #f4c31e;
+  color: #000000;
+  font-family: inherit;
+  font-size: max(10px, 2cqw);
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  align-self: center;
+}
+
+.projectsButton:hover {
+  background: #ffffff;
 }
