@@ -1,4 +1,3 @@
-import SectionHeading from "../stories/SectionHeading";
 import { useNavigate } from "react-router-dom";
 import style from "./styles/home.module.css";
 import WIP from "../assets/WIP.png";
@@ -30,7 +29,6 @@ export default function Home() {
       >
         Projects
       </button>
-      
     </>
   );
 }
