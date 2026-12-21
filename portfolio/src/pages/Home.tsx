@@ -26,6 +26,7 @@ export default function Home() {
       <button
         type="button"
         onClick={() => navigate("/projects")}
+        className={style.projectsButton}
       >
         Projects
       </button>

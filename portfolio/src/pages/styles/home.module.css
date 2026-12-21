@@ -28,3 +28,19 @@ html {
 .overlay p {
   color: #ffffff;
 }
+
+
+.wipImage{
+  width: 100%;
+  height: auto;
+}
+
+.projectsButton{
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
